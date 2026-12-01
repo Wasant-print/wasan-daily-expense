@@ -1,184 +1,459 @@
-* {
-    box-sizing: border-box;
-}
+/* =================================
+   GEN Z MICRO ANIMATIONS
+================================= */
 
-body {
-    margin: 0;
-    font-family: Arial, "Noto Sans Thai", sans-serif;
-    background: #f5f6f8;
-    color: #222;
-}
+@keyframes fadeUp {
 
-.app {
-    max-width: 1100px;
-    margin: auto;
-    padding: 20px;
-}
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
 
-header {
-    margin-bottom: 20px;
-}
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 
-header h1 {
-    margin: 0;
-}
-
-header p {
-    margin-top: 5px;
-    color: #777;
 }
 
 
-/* DASHBOARD */
+@keyframes softPop {
 
-.dashboard {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
-    margin-bottom: 20px;
-}
+    0% {
+        transform: scale(.96);
+        opacity: 0;
+    }
 
-.card {
-    background: white;
-    padding: 20px;
-    border-radius: 14px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-}
+    70% {
+        transform: scale(1.015);
+    }
 
-.card span {
-    display: block;
-    color: #777;
-    font-size: 14px;
-}
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
 
-.card strong {
-    display: block;
-    font-size: 28px;
-    margin-top: 8px;
 }
 
 
-/* PANEL */
+@keyframes float {
 
-.panel {
-    background: white;
-    padding: 20px;
-    border-radius: 14px;
-    margin-bottom: 20px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-}
+    0%,
+    100% {
+        transform: translateY(0);
+    }
 
-.panel h2 {
-    margin-top: 0;
-}
+    50% {
+        transform: translateY(-3px);
+    }
 
-
-/* FORM */
-
-.form-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
-}
-
-.full {
-    grid-column: 1 / -1;
-}
-
-label {
-    display: block;
-    margin-bottom: 6px;
-    font-weight: bold;
-    font-size: 14px;
-}
-
-input,
-select,
-textarea {
-    width: 100%;
-    padding: 11px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    font-size: 15px;
-}
-
-textarea {
-    min-height: 80px;
-    resize: vertical;
-}
-
-button {
-    border: none;
-    padding: 11px 18px;
-    border-radius: 8px;
-    cursor: pointer;
-    background: #222;
-    color: white;
-    font-size: 15px;
-}
-
-#saveButton {
-    width: 100%;
-    margin-top: 20px;
-    padding: 14px;
 }
 
 
-/* LIST */
+@keyframes pulse {
 
-.section-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.04);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+
 }
+
+
+/* =================================
+   PAGE ENTRANCE
+================================= */
+
+.topbar {
+    animation: fadeUp .45s ease both;
+}
+
+
+.summary-card {
+
+    animation:
+        fadeUp .45s ease both;
+
+}
+
+
+.quick-add {
+
+    animation:
+        fadeUp .55s ease both;
+
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease;
+
+}
+
+
+.quick-add:hover {
+
+    transform: translateY(-2px);
+
+}
+
+
+/* =================================
+   BRAND
+================================= */
+
+.brand-mark {
+
+    animation:
+        softPop .5s ease both;
+
+    transition:
+        transform .25s ease;
+
+}
+
+
+.brand-mark:hover {
+
+    transform:
+        rotate(-6deg)
+        scale(1.05);
+
+}
+
+
+/* =================================
+   CARDS
+================================= */
+
+.summary-card {
+
+    transition:
+        transform .22s ease,
+        box-shadow .22s ease;
+
+}
+
+
+.summary-card:hover {
+
+    transform:
+        translateY(-3px);
+
+    box-shadow:
+        0 10px 30px
+        rgba(0,0,0,.06);
+
+}
+
+
+/* =================================
+   BUTTON
+================================= */
+
+.primary-button,
+.save-button,
+.icon-button {
+
+    transition:
+        transform .16s ease,
+        box-shadow .16s ease;
+
+}
+
+
+.primary-button:hover,
+.save-button:hover {
+
+    transform:
+        translateY(-2px);
+
+}
+
+
+.primary-button:active,
+.save-button:active,
+.icon-button:active {
+
+    transform:
+        scale(.95);
+
+}
+
+
+/* =================================
+   PLUS BUTTON
+================================= */
+
+.icon-button:hover {
+
+    animation:
+        float .8s ease infinite;
+
+}
+
+
+/* =================================
+   FORM
+================================= */
+
+.expense-panel {
+
+    opacity: 0;
+
+    transform:
+        translateY(15px)
+        scale(.98);
+
+    transition:
+        opacity .22s ease,
+        transform .22s ease;
+
+}
+
+
+.expense-panel.show {
+
+    opacity: 1;
+
+    transform:
+        translateY(0)
+        scale(1);
+
+}
+
+
+/* =================================
+   INPUT
+================================= */
+
+.input-group input,
+.input-group select,
+.input-group textarea {
+
+    transition:
+        border-color .18s ease,
+        box-shadow .18s ease,
+        transform .18s ease;
+
+}
+
+
+.input-group input:focus,
+.input-group select:focus,
+.input-group textarea:focus {
+
+    transform:
+        translateY(-1px);
+
+    box-shadow:
+        0 0 0 4px
+        rgba(200,255,61,.18);
+
+}
+
+
+/* =================================
+   EXPENSE LIST
+================================= */
 
 .expense-item {
-    border-top: 1px solid #eee;
-    padding: 15px 0;
+
+    animation:
+        fadeUp .35s ease both;
+
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease;
+
 }
 
-.expense-main {
+
+.expense-item:hover {
+
+    transform:
+        translateX(3px);
+
+    box-shadow:
+        0 7px 20px
+        rgba(0,0,0,.05);
+
+}
+
+
+/* =================================
+   EMPTY
+================================= */
+
+.empty-icon {
+
+    animation:
+        float 2.5s ease-in-out infinite;
+
+}
+
+
+/* =================================
+   MOBILE NAV
+================================= */
+
+.mobile-nav button {
+
+    transition:
+        transform .18s ease,
+        color .18s ease;
+
+}
+
+
+.mobile-nav button:active {
+
+    transform:
+        scale(.88);
+
+}
+
+
+.mobile-nav button.active span {
+
+    animation:
+        softPop .3s ease both;
+
+}
+
+
+/* =================================
+   TOAST
+================================= */
+
+.toast {
+
+    position: fixed;
+
+    z-index: 9999;
+
+    left: 50%;
+
+    bottom:
+        calc(
+            85px +
+            env(safe-area-inset-bottom)
+        );
+
+    transform:
+        translate(-50%, 15px)
+        scale(.95);
+
+    opacity: 0;
+
     display: flex;
-    justify-content: space-between;
-}
 
-.expense-name {
-    font-weight: bold;
-}
+    align-items: center;
 
-.expense-amount {
-    font-weight: bold;
-}
+    gap: 9px;
 
-.expense-meta {
-    color: #777;
+    background: #111;
+
+    color: white;
+
+    padding:
+        12px 17px;
+
+    border-radius: 999px;
+
     font-size: 13px;
-    margin-top: 6px;
+
+    font-weight: 700;
+
+    box-shadow:
+        0 10px 30px
+        rgba(0,0,0,.15);
+
+    transition:
+        opacity .22s ease,
+        transform .22s ease;
+
 }
 
-.empty {
-    color: #888;
+
+.toast.show {
+
+    opacity: 1;
+
+    transform:
+        translate(-50%, 0)
+        scale(1);
+
 }
 
 
-/* MOBILE */
+.toast-dot {
 
-@media (max-width: 700px) {
+    width: 7px;
+    height: 7px;
 
-    .dashboard {
-        grid-template-columns: 1fr;
-    }
+    border-radius: 50%;
 
-    .form-grid {
-        grid-template-columns: 1fr;
-    }
+    background:
+        var(--accent);
 
-    .full {
-        grid-column: auto;
-    }
+}
 
-    .app {
-        padding: 12px;
+
+.toast.error .toast-dot {
+
+    background:
+        #ff6b6b;
+
+}
+
+
+/* =================================
+   LOADING
+================================= */
+
+.loading-dot {
+
+    display: inline-block;
+
+    width: 8px;
+    height: 8px;
+
+    margin-right: 7px;
+
+    border-radius: 50%;
+
+    background: #111;
+
+    animation:
+        pulse .8s infinite;
+
+}
+
+
+/* =================================
+   REDUCE MOTION
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        animation-duration: .01ms !important;
+
+        animation-iteration-count: 1 !important;
+
+        transition-duration: .01ms !important;
+
+        scroll-behavior: auto !important;
+
     }
 
 }
