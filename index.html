@@ -1,272 +1,961 @@
 <!DOCTYPE html>
 <html lang="th">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+  />
 
-    <title>Wasan Daily Expense</title>
+  <title>Wasan Daily Expense</title>
 
-    <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
 
-<div class="app">
+  <!-- =========================
+       APP
+  ========================== -->
+  <div class="app">
 
-    <header>
+    <!-- =========================
+         SIDEBAR
+    ========================== -->
+    <aside class="sidebar">
+
+      <div class="brand">
+        <div class="brand-logo">W</div>
+
         <div>
-            <h1>Wasan Daily Expense</h1>
-            <p>บันทึกรายจ่ายร้านวสันต์</p>
+          <h1>Wasan</h1>
+          <span>Daily Expense</span>
         </div>
-    </header>
+      </div>
+
+      <nav class="side-nav">
+
+        <button class="nav-item active" data-page="dashboard">
+          <span>⌂</span>
+          <span>Dashboard</span>
+        </button>
+
+        <button class="nav-item" data-page="expenses">
+          <span>◫</span>
+          <span>รายการทั้งหมด</span>
+        </button>
+
+        <button
+          class="nav-item add-nav"
+          id="sidebarAddBtn"
+        >
+          <span>＋</span>
+          <span>เพิ่มรายจ่าย</span>
+        </button>
+
+      </nav>
+
+      <div class="sidebar-footer">
+        <span>Wasan Printer</span>
+        <small>Daily Expense System</small>
+      </div>
+
+    </aside>
 
 
-    <!-- DASHBOARD -->
+    <!-- =========================
+         MAIN
+    ========================== -->
+    <main class="main">
 
-    <section class="dashboard">
+      <!-- TOP BAR -->
+      <header class="topbar">
 
-        <div class="card">
-            <span>วันนี้</span>
-            <strong id="todayTotal">฿0</strong>
+        <div>
+          <p class="eyebrow">WASAN PRINTER</p>
+
+          <h2>
+            วันนี้ใช้ไปเท่าไหร่?
+          </h2>
+
+          <p class="top-date" id="todayLabel">
+            -
+          </p>
         </div>
 
-        <div class="card">
-            <span>เดือนนี้</span>
-            <strong id="monthTotal">฿0</strong>
+        <button
+          class="primary-btn"
+          id="topAddBtn"
+        >
+          <span>＋</span>
+          เพิ่มรายจ่าย
+        </button>
+
+      </header>
+
+
+      <!-- =========================
+           DASHBOARD
+      ========================== -->
+      <section id="dashboardPage">
+
+        <!-- SUMMARY -->
+        <div class="summary-grid">
+
+          <div class="summary-card main-summary">
+
+            <div class="summary-top">
+              <span>วันนี้</span>
+              <span class="mini-dot"></span>
+            </div>
+
+            <strong id="todayTotal">
+              ฿0
+            </strong>
+
+            <p>
+              รายจ่ายของวันนี้
+            </p>
+
+          </div>
+
+
+          <div class="summary-card">
+
+            <div class="summary-top">
+              <span>เดือนนี้</span>
+            </div>
+
+            <strong id="monthTotal">
+              ฿0
+            </strong>
+
+            <p>
+              รายจ่ายทั้งหมด
+            </p>
+
+          </div>
+
+
+          <div class="summary-card">
+
+            <div class="summary-top">
+              <span>จำนวนรายการ</span>
+            </div>
+
+            <strong id="expenseCount">
+              0
+            </strong>
+
+            <p>
+              รายการในเดือนนี้
+            </p>
+
+          </div>
+
         </div>
 
-        <div class="card">
-            <span>จำนวนรายการ</span>
-            <strong id="expenseCount">0</strong>
-        </div>
 
-    </section>
+        <!-- =========================
+             QUICK ADD
+        ========================== -->
+        <section class="section">
+
+          <div class="section-heading">
+
+            <div>
+              <p class="eyebrow">
+                QUICK ADD
+              </p>
+
+              <h3>
+                เพิ่มรายการเร็ว
+              </h3>
+            </div>
+
+          </div>
 
 
-    <!-- ADD EXPENSE -->
+          <div class="quick-grid">
 
-    <section class="panel">
+            <button
+              class="quick-card"
+              data-category="อาหาร/เครื่องดื่ม"
+            >
+              <span class="quick-icon">🍜</span>
+              <strong>อาหาร</strong>
+              <small>อาหาร / เครื่องดื่ม</small>
+            </button>
 
-        <h2>เพิ่มรายจ่าย</h2>
 
-        <form id="expenseForm">
+            <button
+              class="quick-card"
+              data-category="ค่าน้ำ"
+            >
+              <span class="quick-icon">💧</span>
+              <strong>น้ำ</strong>
+              <small>ค่าน้ำ / เครื่องดื่ม</small>
+            </button>
 
-            <div class="form-grid">
 
-                <div>
-                    <label>วันที่</label>
-                    <input type="date" id="date" required>
-                </div>
+            <button
+              class="quick-card"
+              data-category="เดินทาง/น้ำมัน"
+            >
+              <span class="quick-icon">🚗</span>
+              <strong>เดินทาง</strong>
+              <small>น้ำมัน / เดินทาง</small>
+            </button>
 
-                <div>
-                    <label>เวลา</label>
-                    <input type="time" id="time">
-                </div>
 
-                <div class="full">
-                    <label>รายการ</label>
-                    <input
-                        type="text"
-                        id="description"
-                        placeholder="เช่น ข้าวกลางวัน"
-                        required
-                    >
-                </div>
+            <button
+              class="quick-card"
+              data-category="Shopping"
+            >
+              <span class="quick-icon">🛍️</span>
+              <strong>Shopping</strong>
+              <small>ของใช้ / ซื้อของ</small>
+            </button>
 
-                <div>
-                    <label>หมวดหมู่</label>
 
-                    <select id="category">
+            <button
+              class="quick-card"
+              data-category="ของใช้ร้าน"
+            >
+              <span class="quick-icon">🏪</span>
+              <strong>ของใช้ร้าน</strong>
+              <small>ของใช้สำนักงาน</small>
+            </button>
 
-                        <option value="อาหาร/เครื่องดื่ม">
-                            🍚 อาหาร/เครื่องดื่ม
-                        </option>
 
-                        <option value="ค่าน้ำ">
-                            💧 ค่าน้ำ
-                        </option>
+            <button
+              class="quick-card"
+              data-category="อื่น ๆ"
+            >
+              <span class="quick-icon">＋</span>
+              <strong>อื่น ๆ</strong>
+              <small>รายการอื่น</small>
+            </button>
 
-                        <option value="ค่าไฟ">
-                            ⚡ ค่าไฟ
-                        </option>
+          </div>
 
-                        <option value="Internet/โทรศัพท์">
-                            🌐 Internet/โทรศัพท์
-                        </option>
+        </section>
 
-                        <option value="เดินทาง/น้ำมัน">
-                            🚗 เดินทาง/น้ำมัน
-                        </option>
 
-                        <option value="Shopping">
-                            🛍️ Shopping
-                        </option>
+        <!-- =========================
+             RECENT EXPENSES
+        ========================== -->
+        <section class="section">
 
-                        <option value="ของใช้ร้าน">
-                            🧹 ของใช้ร้าน
-                        </option>
+          <div class="section-heading">
 
-                        <option value="ค่าใช้จ่ายร้าน">
-                            🏪 ค่าใช้จ่ายร้าน
-                        </option>
+            <div>
+              <p class="eyebrow">
+                RECENT
+              </p>
 
-                        <option value="ค่าแรง/ค่าจ้าง">
-                            👨‍🔧 ค่าแรง/ค่าจ้าง
-                        </option>
+              <h3>
+                รายการล่าสุด
+              </h3>
+            </div>
 
-                        <option value="ส่วนตัว/เบิกใช้">
-                            👤 ส่วนตัว/เบิกใช้
-                        </option>
+            <button
+              class="text-btn"
+              id="viewAllBtn"
+            >
+              ดูทั้งหมด →
+            </button>
 
-                        <option value="อื่นๆ">
-                            อื่น ๆ
-                        </option>
+          </div>
 
-                    </select>
-                </div>
 
+          <div
+            class="expense-list"
+            id="recentExpenses"
+          >
 
-                <div>
+            <div class="empty-state">
 
-                    <label>จำนวนเงิน</label>
+              <div class="empty-icon">
+                ✨
+              </div>
 
-                    <input
-                        type="number"
-                        id="amount"
-                        min="0"
-                        step="0.01"
-                        placeholder="0.00"
-                        required
-                    >
+              <strong>
+                ยังไม่มีรายการ
+              </strong>
 
-                </div>
-
-
-                <div>
-
-                    <label>ของใคร</label>
-
-                    <select id="owner">
-
-                        <option value="จอย">จอย</option>
-                        <option value="จีจี้">จีจี้</option>
-                        <option value="เบิ้ด">เบิ้ด</option>
-                        <option value="เวฟ">เวฟ</option>
-                        <option value="วสัน">วสัน</option>
-                        <option value="ทุกคน">ทุกคน</option>
-                        <option value="ร้าน">ร้าน</option>
-
-                    </select>
-
-                </div>
-
-
-                <div>
-
-                    <label>ผู้จ่าย</label>
-
-                    <select id="paidBy">
-
-                        <option value="จอย">จอย</option>
-                        <option value="จีจี้">จีจี้</option>
-                        <option value="เบิ้ด">เบิ้ด</option>
-                        <option value="เวฟ">เวฟ</option>
-                        <option value="วสัน">วสัน</option>
-
-                    </select>
-
-                </div>
-
-
-                <div>
-
-                    <label>วิธีจ่าย</label>
-
-                    <select id="paymentMethod">
-
-                        <option value="เงินสด">เงินสด</option>
-                        <option value="โอน">โอน</option>
-                        <option value="บัตร">บัตร</option>
-
-                    </select>
-
-                </div>
-
-
-                <div>
-
-                    <label>FlowAccount</label>
-
-                    <select id="flowAccount">
-
-                        <option value="not_required">
-                            ไม่ต้องเข้า
-                        </option>
-
-                        <option value="pending">
-                            รอส่ง
-                        </option>
-
-                        <option value="recorded">
-                            บันทึกแล้ว
-                        </option>
-
-                    </select>
-
-                </div>
-
-
-                <div class="full">
-
-                    <label>หมายเหตุ</label>
-
-                    <textarea
-                        id="note"
-                        placeholder="รายละเอียดเพิ่มเติม"
-                    ></textarea>
-
-                </div>
+              <p>
+                เพิ่มรายจ่ายรายการแรกได้เลย
+              </p>
 
             </div>
 
+          </div>
 
-            <button type="submit" id="saveButton">
-                บันทึกรายจ่าย
-            </button>
-
-        </form>
-
-    </section>
+        </section>
 
 
-    <!-- RECENT EXPENSE -->
+        <!-- =========================
+             OWNER SUMMARY
+        ========================== -->
+        <section class="section">
 
-    <section class="panel">
+          <div class="section-heading">
 
-        <div class="section-header">
+            <div>
+              <p class="eyebrow">
+                BY PERSON
+              </p>
 
-            <h2>รายการล่าสุด</h2>
+              <h3>
+                รายจ่ายตามคน
+              </h3>
+            </div>
 
-            <button onclick="loadExpenses()">
-                รีเฟรช
-            </button>
+          </div>
 
-        </div>
 
-        <div id="expenseList">
+          <div
+            class="person-grid"
+            id="personSummary"
+          >
 
-            <p class="empty">
-                ยังไม่มีรายการ
+            <div class="person-card">
+              <span>จอย</span>
+              <strong>฿0</strong>
+            </div>
+
+            <div class="person-card">
+              <span>จีจี้</span>
+              <strong>฿0</strong>
+            </div>
+
+            <div class="person-card">
+              <span>เบิ้ด</span>
+              <strong>฿0</strong>
+            </div>
+
+            <div class="person-card">
+              <span>เวฟ</span>
+              <strong>฿0</strong>
+            </div>
+
+            <div class="person-card">
+              <span>วสัน</span>
+              <strong>฿0</strong>
+            </div>
+
+            <div class="person-card shared">
+              <span>ทุกคน / ร้าน</span>
+              <strong>฿0</strong>
+            </div>
+
+          </div>
+
+        </section>
+
+      </section>
+
+
+      <!-- =========================
+           ALL EXPENSES PAGE
+      ========================== -->
+      <section
+        id="expensesPage"
+        class="hidden"
+      >
+
+        <div class="page-heading">
+
+          <div>
+            <p class="eyebrow">
+              EXPENSES
             </p>
 
+            <h2>
+              รายจ่ายทั้งหมด
+            </h2>
+          </div>
+
+          <button
+            class="primary-btn"
+            id="allAddBtn"
+          >
+            ＋ เพิ่มรายจ่าย
+          </button>
+
         </div>
 
-    </section>
 
-</div>
+        <!-- FILTER -->
+        <div class="filter-bar">
 
-<script src="app.js"></script>
+          <select id="filterOwner">
+
+            <option value="">
+              ทุกคน
+            </option>
+
+            <option value="จอย">
+              จอย
+            </option>
+
+            <option value="จีจี้">
+              จีจี้
+            </option>
+
+            <option value="เบิ้ด">
+              เบิ้ด
+            </option>
+
+            <option value="เวฟ">
+              เวฟ
+            </option>
+
+            <option value="วสัน">
+              วสัน
+            </option>
+
+            <option value="ทุกคน">
+              ทุกคน
+            </option>
+
+            <option value="ร้าน">
+              ร้าน
+            </option>
+
+          </select>
+
+
+          <select id="filterCategory">
+
+            <option value="">
+              ทุกหมวดหมู่
+            </option>
+
+            <option value="อาหาร/เครื่องดื่ม">
+              อาหาร/เครื่องดื่ม
+            </option>
+
+            <option value="ค่าน้ำ">
+              ค่าน้ำ
+            </option>
+
+            <option value="ค่าไฟ">
+              ค่าไฟ
+            </option>
+
+            <option value="Internet/โทรศัพท์">
+              Internet/โทรศัพท์
+            </option>
+
+            <option value="เดินทาง/น้ำมัน">
+              เดินทาง/น้ำมัน
+            </option>
+
+            <option value="Shopping">
+              Shopping
+            </option>
+
+            <option value="ของใช้ร้าน">
+              ของใช้ร้าน
+            </option>
+
+            <option value="ค่าใช้จ่ายร้าน">
+              ค่าใช้จ่ายร้าน
+            </option>
+
+            <option value="ค่าแรง/ค่าจ้าง">
+              ค่าแรง/ค่าจ้าง
+            </option>
+
+            <option value="ส่วนตัว/เบิกใช้">
+              ส่วนตัว/เบิกใช้
+            </option>
+
+            <option value="อื่น ๆ">
+              อื่น ๆ
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <div
+          class="expense-list"
+          id="allExpenses"
+        >
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+
+  <!-- =========================
+       MOBILE NAV
+  ========================== -->
+  <nav class="mobile-nav">
+
+    <button
+      class="mobile-nav-item active"
+      data-page="dashboard"
+    >
+      <span>⌂</span>
+      <small>หน้าหลัก</small>
+    </button>
+
+
+    <button
+      class="mobile-add"
+      id="mobileAddBtn"
+    >
+      ＋
+    </button>
+
+
+    <button
+      class="mobile-nav-item"
+      data-page="expenses"
+    >
+      <span>◫</span>
+      <small>รายการ</small>
+    </button>
+
+  </nav>
+
+
+  <!-- =========================
+       EXPENSE MODAL
+  ========================== -->
+  <div
+    class="modal"
+    id="expenseModal"
+  >
+
+    <div class="modal-backdrop"></div>
+
+    <div class="modal-content">
+
+      <div class="modal-header">
+
+        <div>
+          <p class="eyebrow">
+            NEW EXPENSE
+          </p>
+
+          <h3>
+            เพิ่มรายจ่าย
+          </h3>
+        </div>
+
+        <button
+          class="close-btn"
+          id="closeModalBtn"
+        >
+          ×
+        </button>
+
+      </div>
+
+
+      <form id="expenseForm">
+
+        <!-- DATE / TIME -->
+        <div class="form-grid two">
+
+          <div class="form-group">
+
+            <label>
+              วันที่
+            </label>
+
+            <input
+              type="date"
+              id="expenseDate"
+              required
+            />
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label>
+              เวลา
+            </label>
+
+            <input
+              type="time"
+              id="expenseTime"
+              required
+            />
+
+          </div>
+
+        </div>
+
+
+        <!-- DESCRIPTION -->
+        <div class="form-group">
+
+          <label>
+            รายการ
+          </label>
+
+          <input
+            type="text"
+            id="description"
+            placeholder="เช่น ข้าวกลางวัน"
+            autocomplete="off"
+            required
+          />
+
+        </div>
+
+
+        <!-- AMOUNT -->
+        <div class="form-group amount-group">
+
+          <label>
+            จำนวนเงิน
+          </label>
+
+          <div class="amount-input">
+
+            <span>
+              ฿
+            </span>
+
+            <input
+              type="number"
+              id="amount"
+              inputmode="decimal"
+              min="0"
+              step="0.01"
+              placeholder="0"
+              required
+            />
+
+          </div>
+
+        </div>
+
+
+        <!-- CATEGORY -->
+        <div class="form-group">
+
+          <label>
+            หมวดหมู่
+          </label>
+
+          <select
+            id="category"
+            required
+          >
+
+            <option value="">
+              เลือกหมวดหมู่
+            </option>
+
+            <option value="อาหาร/เครื่องดื่ม">
+              🍜 อาหาร/เครื่องดื่ม
+            </option>
+
+            <option value="ค่าน้ำ">
+              💧 ค่าน้ำ
+            </option>
+
+            <option value="ค่าไฟ">
+              ⚡ ค่าไฟ
+            </option>
+
+            <option value="Internet/โทรศัพท์">
+              📱 Internet/โทรศัพท์
+            </option>
+
+            <option value="เดินทาง/น้ำมัน">
+              🚗 เดินทาง/น้ำมัน
+            </option>
+
+            <option value="Shopping">
+              🛍️ Shopping
+            </option>
+
+            <option value="ของใช้ร้าน">
+              🏪 ของใช้ร้าน
+            </option>
+
+            <option value="ค่าใช้จ่ายร้าน">
+              🧾 ค่าใช้จ่ายร้าน
+            </option>
+
+            <option value="ค่าแรง/ค่าจ้าง">
+              👷 ค่าแรง/ค่าจ้าง
+            </option>
+
+            <option value="ส่วนตัว/เบิกใช้">
+              👤 ส่วนตัว/เบิกใช้
+            </option>
+
+            <option value="อื่น ๆ">
+              ✨ อื่น ๆ
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <!-- OWNER -->
+        <div class="form-group">
+
+          <label>
+            ของใคร?
+          </label>
+
+          <select
+            id="owner"
+            required
+          >
+
+            <option value="">
+              เลือก
+            </option>
+
+            <option value="จอย">
+              จอย
+            </option>
+
+            <option value="จีจี้">
+              จีจี้
+            </option>
+
+            <option value="เบิ้ด">
+              เบิ้ด
+            </option>
+
+            <option value="เวฟ">
+              เวฟ
+            </option>
+
+            <option value="วสัน">
+              วสัน
+            </option>
+
+            <option value="ทุกคน">
+              ทุกคน
+            </option>
+
+            <option value="ร้าน">
+              ร้าน
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <!-- PAID BY -->
+        <div class="form-group">
+
+          <label>
+            ใครเป็นคนจ่าย?
+          </label>
+
+          <select
+            id="paidBy"
+            required
+          >
+
+            <option value="">
+              เลือก
+            </option>
+
+            <option value="จอย">
+              จอย
+            </option>
+
+            <option value="จีจี้">
+              จีจี้
+            </option>
+
+            <option value="เบิ้ด">
+              เบิ้ด
+            </option>
+
+            <option value="เวฟ">
+              เวฟ
+            </option>
+
+            <option value="วสัน">
+              วสัน
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <!-- PAYMENT -->
+        <div class="form-group">
+
+          <label>
+            วิธีจ่าย
+          </label>
+
+          <div class="choice-grid">
+
+            <label class="choice">
+
+              <input
+                type="radio"
+                name="paymentMethod"
+                value="เงินสด"
+                checked
+              />
+
+              <span>
+                💵 เงินสด
+              </span>
+
+            </label>
+
+
+            <label class="choice">
+
+              <input
+                type="radio"
+                name="paymentMethod"
+                value="โอน"
+              />
+
+              <span>
+                📲 โอน
+              </span>
+
+            </label>
+
+
+            <label class="choice">
+
+              <input
+                type="radio"
+                name="paymentMethod"
+                value="บัตร"
+              />
+
+              <span>
+                💳 บัตร
+              </span>
+
+            </label>
+
+          </div>
+
+        </div>
+
+
+        <!-- FLOW ACCOUNT -->
+        <div class="form-group">
+
+          <label>
+            FlowAccount
+          </label>
+
+          <select id="flowAccount">
+
+            <option value="not_required">
+              ไม่ต้องเข้า
+            </option>
+
+            <option value="pending">
+              รอส่ง
+            </option>
+
+            <option value="recorded">
+              บันทึกแล้ว
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <!-- NOTE -->
+        <div class="form-group">
+
+          <label>
+            หมายเหตุ
+          </label>
+
+          <textarea
+            id="note"
+            rows="3"
+            placeholder="ถ้ามีรายละเอียดเพิ่มเติม..."
+          ></textarea>
+
+        </div>
+
+
+        <!-- SUBMIT -->
+        <button
+          type="submit"
+          class="submit-btn"
+          id="submitExpenseBtn"
+        >
+
+          <span>
+            บันทึกรายการ
+          </span>
+
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================
+       TOAST
+  ========================== -->
+  <div
+    class="toast"
+    id="toast"
+  >
+    <span id="toastMessage">
+      บันทึกแล้ว
+    </span>
+  </div>
+
+
+  <!-- =========================
+       LOADING
+  ========================== -->
+  <div
+    class="loading-screen"
+    id="loadingScreen"
+  >
+
+    <div class="loading-box">
+
+      <div class="loading-dot"></div>
+
+      <p>
+        กำลังโหลด...
+      </p>
+
+    </div>
+
+  </div>
+
+
+  <script src="app.js"></script>
 
 </body>
 </html>
