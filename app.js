@@ -2,9 +2,9 @@ const API_URL =
     "https://script.google.com/macros/s/AKfycbzeWJntM-_RevKkPiUvD7kh6v14RVj9kV6108_sgRxQoDCgNDs8JpYjteBYj0P5T7-wgw/exec";
 
 
-// ==============================
-// SET DEFAULT DATE & TIME
-// ==============================
+// ===============================
+// DATE / TIME
+// ===============================
 
 function setDefaultDateTime() {
 
@@ -27,9 +27,67 @@ function setDefaultDateTime() {
 }
 
 
-// ==============================
-// SAVE EXPENSE
-// ==============================
+// ===============================
+// OPEN / CLOSE FORM
+// ===============================
+
+function openExpenseForm() {
+
+    const panel =
+        document.getElementById("expensePanel");
+
+    panel.classList.remove("hidden");
+
+    requestAnimationFrame(() => {
+        panel.classList.add("show");
+    });
+
+    setTimeout(() => {
+
+        panel.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+        document
+            .getElementById("description")
+            .focus();
+
+    }, 120);
+}
+
+
+function closeExpenseForm() {
+
+    const panel =
+        document.getElementById("expensePanel");
+
+    panel.classList.remove("show");
+
+    setTimeout(() => {
+        panel.classList.add("hidden");
+    }, 220);
+}
+
+
+// ===============================
+// FORMAT MONEY
+// ===============================
+
+function formatMoney(value) {
+
+    return new Intl.NumberFormat("th-TH", {
+        style: "currency",
+        currency: "THB",
+        maximumFractionDigits: 0
+    }).format(Number(value) || 0);
+
+}
+
+
+// ===============================
+// SAVE
+// ===============================
 
 document
     .getElementById("expenseForm")
@@ -41,7 +99,10 @@ document
             document.getElementById("saveButton");
 
         button.disabled = true;
-        button.textContent = "กำลังบันทึก...";
+
+        button.innerHTML =
+            `<span class="loading-dot"></span>
+             กำลังบันทึก...`;
 
 
         const data = {
@@ -89,46 +150,97 @@ document
             });
 
 
-            const result = await response.json();
+            const result =
+                await response.json();
 
 
             if (!result.success) {
 
-                throw new Error(result.error);
+                throw new Error(
+                    result.error || "Unknown error"
+                );
 
             }
 
 
-            alert("บันทึกรายจ่ายเรียบร้อยแล้ว");
+            showToast(
+                "บันทึกแล้ว ✨",
+                "success"
+            );
+
 
             document
                 .getElementById("expenseForm")
                 .reset();
 
+
             setDefaultDateTime();
+
+            closeExpenseForm();
 
             loadExpenses();
 
 
         } catch (error) {
 
-            alert(
-                "เกิดข้อผิดพลาด: " +
-                error.message
+            console.error(error);
+
+            showToast(
+                "บันทึกไม่สำเร็จ",
+                "error"
             );
 
         }
 
 
         button.disabled = false;
-        button.textContent = "บันทึกรายจ่าย";
+
+        button.textContent =
+            "บันทึกรายจ่าย";
 
     });
 
 
-// ==============================
-// LOAD DATA
-// ==============================
+// ===============================
+// TOAST
+// ===============================
+
+function showToast(message, type = "success") {
+
+    const toast =
+        document.createElement("div");
+
+    toast.className =
+        `toast ${type}`;
+
+    toast.innerHTML = `
+        <span class="toast-dot"></span>
+        <span>${message}</span>
+    `;
+
+    document.body.appendChild(toast);
+
+
+    requestAnimationFrame(() => {
+        toast.classList.add("show");
+    });
+
+
+    setTimeout(() => {
+
+        toast.classList.remove("show");
+
+        setTimeout(() => {
+            toast.remove();
+        }, 250);
+
+    }, 2200);
+}
+
+
+// ===============================
+// LOAD
+// ===============================
 
 async function loadExpenses() {
 
@@ -151,8 +263,24 @@ async function loadExpenses() {
 }
 
 
-// ==============================
+// ===============================
 // START
-// ==============================
+// ===============================
 
-setDefaultDateTime();
+document.addEventListener(
+    "DOMContentLoaded",
+    () => {
+
+        setDefaultDateTime();
+
+        document
+            .querySelectorAll(".summary-card")
+            .forEach((card, index) => {
+
+                card.style.animationDelay =
+                    `${index * 70}ms`;
+
+            });
+
+    }
+);
